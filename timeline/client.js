@@ -180,6 +180,15 @@ function render(ev, prev, next) {
     root.appendChild(make('div', 'detail-aliases', `别名：${ev.aliases.join('、')}`));
   }
 
+  // 安全风险条目：顶部醒目红色警示，不埋在正文里
+  if (ev.warning) {
+    const box = make('div', 'detail-warning');
+    box.setAttribute('role', 'alert');
+    box.appendChild(make('strong', '', '严重安全警示'));
+    box.appendChild(make('span', '', ev.warning));
+    root.appendChild(box);
+  }
+
   // 信息表
   const rows = [
     ['开发者', ev.developer],

@@ -3,6 +3,19 @@
 :root {
   --font-body: 'Inter', ui-sans-serif, system-ui, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
   --card-radius: 14px;
+  /* 安全警示专用色，不随主题强调色变化，四个主题下都保持醒目 */
+  --danger: #d92d20;
+  --danger-soft: rgba(217, 45, 32, 0.14);
+  --danger-text: #c5231b;
+}
+
+/* 深色主题下提亮红色，保证在深色卡片上可读 */
+body[data-theme="midnight"],
+body[data-theme="cyberpunk"],
+body[data-theme="retro"] {
+  --danger: #ff5b52;
+  --danger-soft: rgba(255, 91, 82, 0.16);
+  --danger-text: #ff8a82;
 }
 
 /* ==================== 主题 ==================== */
@@ -144,6 +157,74 @@ body {
 .site-header textarea {
   -webkit-user-select: text;
   user-select: text;
+}
+
+/* 全站安全警示横幅：红底白字，任何主题下都保持醒目 */
+.safety-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 11px 52px;
+  background: linear-gradient(90deg, #b42318, #d92d20);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  z-index: 90;
+}
+
+.safety-banner-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.safety-banner strong {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.safety-banner[hidden] {
+  display: none;
+}
+
+.safety-banner-close {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.14);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.safety-banner-close:hover,
+.safety-banner-close:focus-visible {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: #fff;
+  outline: none;
 }
 
 .site-title {
@@ -453,11 +534,28 @@ select:focus-visible {
   color: var(--text-main);
 }
 
+.search-name-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .search-name mark {
   background: var(--accent-glow);
   border-radius: 2px;
   color: inherit;
   font-weight: 700;
+}
+
+.search-warning {
+  padding: 1px 6px;
+  border: 1px solid var(--danger);
+  border-radius: 999px;
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  font-size: 0.64rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .search-meta {
@@ -615,6 +713,29 @@ main {
   box-shadow: var(--shadow-hover);
   outline: none;
   z-index: 3;
+}
+
+/* 有安全风险记录的条目：红色描边 + 徽章，和普通条目明显区分 */
+.event.has-warning {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger-soft), var(--shadow);
+}
+
+.event.has-warning:hover,
+.event.has-warning:focus-visible {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px var(--danger-soft), var(--shadow-hover);
+}
+
+.event-warning {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 /* 搜索结果定位到的卡片：用光晕脉冲提示一下，不改 transform 以免和 hover 打架 */

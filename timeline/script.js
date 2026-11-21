@@ -158,6 +158,16 @@ function buildEventCard(ev) {
     tag.title = `适配反作弊：${ev.anticheat}`;
     date.appendChild(tag);
   }
+
+  // 安全风险条目：卡片上给红色严重标注，详情里可看完整说明
+  if (ev.warning) {
+    const warn = document.createElement('span');
+    warn.className = 'event-warning';
+    warn.textContent = '严重安全警示';
+    warn.title = ev.warning;
+    date.appendChild(warn);
+    card.classList.add('has-warning');
+  }
   card.appendChild(date);
 
   const h = document.createElement('h3');
@@ -752,7 +762,7 @@ function searchText(ev) {
   return [
     ev.name, ...(ev.aliases || []), ev.developer, ev.base,
     ev.anticheat, ev.description, ...(ev.features || []),
-    ev.platform, ev.license, ev.status
+    ev.platform, ev.license, ev.status, ev.warning
   ].filter(Boolean).join(' ').toLowerCase();
 }
 
@@ -820,10 +830,20 @@ function renderSearchResults(q) {
     li.className = 'search-item';
     li.setAttribute('role', 'option');
 
+    const nameRow = document.createElement('span');
+    nameRow.className = 'search-name-row';
     const name = document.createElement('span');
     name.className = 'search-name';
     name.appendChild(highlightMatch(ev.name || '未命名', q.toLowerCase()));
-    li.appendChild(name);
+    nameRow.appendChild(name);
+    if (ev.warning) {
+      const warn = document.createElement('span');
+      warn.className = 'search-warning';
+      warn.textContent = '安全警示';
+      warn.title = ev.warning;
+      nameRow.appendChild(warn);
+    }
+    li.appendChild(nameRow);
 
     const meta = document.createElement('span');
     meta.className = 'search-meta';

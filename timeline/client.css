@@ -50,6 +50,32 @@
   color: var(--text-muted);
 }
 
+/* ---------- 安全警示 ---------- */
+
+.detail-warning {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 18px;
+  padding: 13px 16px;
+  border: 1px solid var(--danger);
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: var(--danger-soft);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.detail-warning strong {
+  color: var(--danger-text);
+  font-weight: 700;
+}
+
+.detail-warning span {
+  color: var(--text-main);
+}
+
 /* ---------- 信息表 ---------- */
 
 .detail-meta {

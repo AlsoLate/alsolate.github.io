@@ -199,3 +199,30 @@ function createZoomControl({ min = 0.5, max = 2.5, factor = 1.25, get, set }) {
 
   return { el: wrap, sync };
 }
+
+/* ---------------- 安全警示横幅（两个页面共用） ---------------- */
+
+(function initSafetyBanner() {
+  const banner = document.querySelector('.safety-banner');
+  if (!banner) return;
+
+  const KEY = 'timeline-safety-banner-closed';
+  let closed = false;
+  try { closed = localStorage.getItem(KEY) === '1'; } catch (err) { /* 存储不可用时忽略 */ }
+
+  function hide(notifyResize) {
+    banner.hidden = true;
+    // 首页画布是绝对定位的，横幅消失后 main 会变高，通知它重算布局
+    if (notifyResize) window.dispatchEvent(new Event('resize'));
+  }
+
+  if (closed) hide(false);
+
+  const btn = banner.querySelector('.safety-banner-close');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      hide(true);
+      try { localStorage.setItem(KEY, '1'); } catch (err) { /* 忽略 */ }
+    });
+  }
+})();
