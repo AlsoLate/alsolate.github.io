@@ -881,8 +881,8 @@
     "story": "曾以 250 美元出售。官网于 2025 年 9 月 28 日下线并停止支持。2026 年 4 月，NullPoint 开发团队放出了修复后可编译的 Shoreline V2 源码。"
   },
   {
-    "id": "epsilon",
-    "name": "Epsilon",
+    "id": "neo-epsilon",
+    "name": "Neo Epsilon",
     "anticheat": "通用",
     "description": "支持 Fabric 与 NeoForge 的开源功能性客户端，自带 Lumin 渲染系统。",
     "year": 2026,
@@ -891,14 +891,29 @@
     "platform": "Fabric / NeoForge（26.3.x）",
     "license": "免费开源（GPL-3.0）",
     "status": "活跃",
-    "base": "Meteor",
     "features": [
       "Lumin 渲染系统",
       "TTF 字体渲染",
       "声明式 GUI 库",
       "多加载器支持"
     ],
-    "story": "由 NekoyaHouse 维护的多加载器功能性客户端，同时支持 Fabric 与 NeoForge。包含自研的 Lumin 渲染系统——矩形与圆角矩形、阴影与模糊、TTF 字体渲染、自定义顶点格式，并在其上做了一套声明式 GUI 库。代码来源在 NOTICE 里注明了 Meteor Client、Orbit、LeavesHack 与 TrollHack。"
+    "story": "由 NekoyaHouse (slmpc, LemonKe) 维护的多加载器功能性客户端，同时支持 Fabric 与 NeoForge。包含自研的 Lumin 渲染系统——矩形与圆角矩形、阴影与模糊、TTF 字体渲染、自定义顶点格式，并在其上做了一套声明式 GUI 库。代码来源在 NOTICE 里注明了 Meteor Client、Orbit、LeavesHack 与 TrollHack。"
+  },
+  {
+    "id": "legacy-epsilon",
+    "name": "Epsilon",
+    "anticheat": "NCP",
+    "description": "1.12.2 的旧版本 Epsilon",
+    "year": 2020,
+    "color": "#A879BE",
+    "developer": "KillRed / NobleSix / Luna5ama",
+    "platform": "Forge 1.12.2",
+    "license": "闭源",
+    "status": "已停止更新",
+    "features": [
+      "最强水晶 ZealotCrystal+",
+    ],
+    "story": "2020年10月发布的2B2T客户端"
   },
   {
     "id": "nami",
@@ -1009,7 +1024,7 @@
     "id": "trollhack",
     "name": "TrollHack",
     "description": "面向 PvP 服务器的 Kotlin 客户端，2026 年 7 月仓库重新上传，正在重写 TrollHack 2。",
-    "year": 2026,
+    "year": 2021,
     "color": "#A879BE",
     "developer": "Luna5ama（现由 slmpc 维护）",
     "platform": "Fabric / NeoForge",
