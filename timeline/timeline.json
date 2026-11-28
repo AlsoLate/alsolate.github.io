@@ -881,10 +881,10 @@
     "story": "曾以 250 美元出售。官网于 2025 年 9 月 28 日下线并停止支持。2026 年 4 月，NullPoint 开发团队放出了修复后可编译的 Shoreline V2 源码。"
   },
   {
-    "id": "neo-epsilon",
+    "id": "epsilon",
     "name": "Epsilon",
-    "anticheat": "通用",
-    "description": "支持 Fabric 与 NeoForge 的开源功能性客户端，是对旧版本 Epsilon 的完全重写，由原开发组授权。",
+    "description": "由 NekoyaHouse 重写的开源 Minecraft 辅助客户端，支持 Fabric 与 NeoForge。",
+    "month": 4,
     "year": 2026,
     "color": "#A879BE",
     "developer": "NekoyaHouse",
@@ -897,23 +897,24 @@
       "声明式 GUI 库",
       "多加载器支持"
     ],
-    "story": "由 NekoyaHouse (slmpc, LemonKe) 维护的多加载器功能性客户端，是对旧版本 Epsilon 的完全重写，由 Luna5ama 与 NobleSix 授权，同时支持 Fabric 与 NeoForge。包含自研的 Lumin 渲染系统——矩形与圆角矩形、阴影与模糊、TTF 字体渲染、自定义顶点格式，并在其上做了一套声明式 GUI 库。代码来源在 NOTICE 里注明了 Meteor Client、Orbit、LeavesHack 与 TrollHack。"
+    "story": "由 NekoyaHouse（slmpc、LemonKe）维护，经 Luna5ama 与 NobleSix 授权重写。重写版于 2026 年 4 月 5 日在 GitHub 首次发布，版本号为 5.0.0。项目包含自研的 Lumin 渲染系统和声明式 GUI 库。仓库的 NOTICE.md 列出了 Meteor Client、LeavesHack 和 ThunderHack-Recode 等第三方代码来源。"
   },
   {
     "id": "legacy-epsilon",
-    "name": "Epsilon",
+    "name": "Epsilon（旧版）",
     "anticheat": "NCP",
-    "description": "1.12.2 的旧版本 Epsilon",
+    "description": "面向 2b2t 的 Minecraft 1.12.2 Forge 客户端。",
+    "month": 10,
     "year": 2020,
     "color": "#A879BE",
     "developer": "KillRed / NobleSix / Luna5ama",
-    "platform": "Forge 1.12.2",
+    "platform": "Minecraft 1.12.2（Forge）",
     "license": "闭源",
     "status": "已停止更新",
     "features": [
-      "最强水晶 ZealotCrystal+",
+      "ZealotCrystal+"
     ],
-    "story": "2020年10月发布的2B2T客户端"
+    "story": "旧版 Epsilon 于 2020 年 10 月发布，面向 2b2t，包含 ZealotCrystal+ 水晶 PvP 模块。"
   },
   {
     "id": "nami",
@@ -1023,19 +1024,19 @@
   {
     "id": "trollhack",
     "name": "TrollHack",
-    "description": "面向 PvP 服务器的 Kotlin 客户端，2026 年 7 月仓库重新上传，正在重写 TrollHack 2。",
+    "description": "面向无政府服务器的 Kotlin 客户端，2021 年首次发布，2026 年开始重写 TrollHack 2。",
+    "month": 10,
     "year": 2021,
     "color": "#A879BE",
-    "developer": "Luna5ama（现由 slmpc 维护）",
-    "platform": "Fabric / NeoForge",
-    "license": "免费开源",
-    "status": "活跃（重写中）",
+    "developer": "Luna5ama（原版）；slmpc 等（TrollHack 2）",
+    "platform": "Minecraft 1.12.2（Forge，原版）；Fabric / NeoForge（TrollHack 2）",
+    "license": "GPL-3.0（1.4.0）；PolyForm Strict 1.0.0（TrollHack 2）",
+    "status": "TrollHack 2 开发中",
     "features": [
-      "面向 PvP 服务器",
       "Kotlin 编写",
-      "Compose GUI"
+      "Compose GUI（TrollHack 2）"
     ],
-    "story": "由 Luna5ama 开发的 Kotlin 客户端，1.4.0 版本发布于 2023 年 11 月，共发布过 16 个版本。2026 年 7 月仓库重新上传，README 写明「TrollHack 2 for modern Minecraft is in rapid development」，目前由 slmpc 主力维护，并换用了 Compose GUI。"
+    "story": "Luna5ama 于 2021 年 10 月 31 日在 GitHub 发布原版 0.0.1，1.4.0 于 2023 年 11 月 13 日发布。仓库于 2026 年 7 月开始收录面向新版 Minecraft 的 TrollHack 2，项目 README 标注其仍在开发中。slmpc 提交的 Compose GUI 改动于同月合入。"
   },
   {
     "id": "arkhack",
